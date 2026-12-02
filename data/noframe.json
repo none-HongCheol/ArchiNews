@@ -1,5 +1,6 @@
 {
  "blocked": [
+  "biz.newdaily.co.kr",
   "dealsite.co.kr",
   "project.seoul.go.kr",
   "www.ajunews.com",
@@ -24,6 +25,7 @@
   "www.businesspost.co.kr",
   "www.dnews.co.kr",
   "www.dpnews.co.kr",
+  "www.enewstoday.co.kr",
   "www.etnews.com",
   "www.etoday.co.kr",
   "www.g-enews.com",
@@ -31,9 +33,12 @@
   "www.gukjenews.com",
   "www.hankyung.com",
   "www.hansbiz.co.kr",
+  "www.housingherald.co.kr",
   "www.industrynews.co.kr",
   "www.inews24.com",
   "www.iusm.co.kr",
+  "www.jodaleconomy.com",
+  "www.joongangenews.com",
   "www.joseilbo.com",
   "www.kcenews.kr",
   "www.kmecnews.co.kr",
@@ -41,6 +46,7 @@
   "www.koscaj.com",
   "www.krcom.co.kr",
   "www.lcnews.co.kr",
+  "www.mk.co.kr",
   "www.namdonews.com",
   "www.news2day.co.kr",
   "www.newsfun.kr",
@@ -57,6 +63,7 @@
   "www.shinailbo.co.kr",
   "www.tfmedia.co.kr",
   "www.viva100.com",
+  "www.wikileaks-kr.org",
   "www.wowtv.co.kr",
   "www.yna.co.kr",
   "www.yonhapnewstv.co.kr"
