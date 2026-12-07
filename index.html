@@ -149,7 +149,8 @@ h2{font:700 22px/1.3 "Noto Serif KR",serif;margin:0 0 12px}
 .ftop{display:flex;flex-direction:column;gap:6px}
 .fh{font:700 16px/1.4 "Noto Serif KR",serif;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .fsum{margin:0;font-size:13px;line-height:1.55;color:var(--mute);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.fmore2{margin-top:auto;padding-top:8px;font-size:13px;font-weight:700;color:var(--red);text-decoration:none}
+.fcol>h3{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.fmore2{flex:none;font-family:inherit;font-size:12.5px;white-space:nowrap;font-weight:700;color:var(--red);text-decoration:none}
 .fmore2:hover{text-decoration:underline}
 .fl{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.45;padding-top:8px;border-top:1px solid var(--hair)}
 .front a.orig{text-decoration:none;color:var(--ink)}
@@ -379,7 +380,8 @@ async function homeView(){
   const its=news.filter(n=>n.c===k);
   if(!its.length)return `<div class="fcol"><h3>${name}</h3><p class="fnone">오늘은 새 기사가 없어요.</p></div>`;
   const [f,...rest]=its;
-  return `<div class="fcol"><h3>${name}</h3><div class="ftop">${link(f,"fh",esc(f.t))}<p class="fsum">${esc(f.p)}</p><span class="fsrc">${src(f)}</span></div>${rest.slice(0,3).map(n=>link(n,"fl",esc(n.t))).join("")}${rest.length>3?`<a class="fmore2" href="#today" data-cat="${k}">이 분야 ${rest.length-3}건 더 →</a>`:""}</div>`;
+  const more=rest.length>3?`<a class="fmore2" href="#today" data-cat="${k}" title="이 분야 기사 전체 보기">+${rest.length-3}건 더 →</a>`:"";
+  return `<div class="fcol"><h3><span>${name}</span>${more}</h3><div class="ftop">${link(f,"fh",esc(f.t))}<p class="fsum">${esc(f.p)}</p><span class="fsrc">${src(f)}</span></div>${rest.slice(0,3).map(n=>link(n,"fl",esc(n.t))).join("")}</div>`;
  }).join("");
  const A=D.aa||{},aaT=A.today||[];
  const aa=`<div class="faa"><b>AA아키그룹 소식</b>${aaT.length?aaT.slice(0,2).map(x=>orig(x.u,"AA아키그룹 관련 보도",x.t,`<span>${esc(x.t)}</span>`)).join(""):`<span>오늘은 새로 보도된 소식이 없어요.</span>`}<a class="fmore" href="#aa">AA 소식 모아보기 →</a></div>`;
