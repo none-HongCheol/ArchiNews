@@ -204,6 +204,17 @@ def resolve_model(base: str, key: str, wanted: str) -> str:
         if w and (w in norm(m.get("name")) or w in norm(m.get("id"))):
             print(f"사용 모델(부분 일치): {m.get('name')} (ID: {m.get('id')})")
             return m["id"]
+    # 회사 웹UI에서 모델 이름이 바뀌어도 멈추지 않게: '검색 되는 Sonnet' → '검색 되는 아무 Claude' → 'Sonnet' 순으로 대신 고릅니다.
+    txt = lambda m: f"{m.get('id', '')} {m.get('name', '')}".lower()
+    search = lambda m: re.search(r"native.?search|내장\s*검색|web.?search|웹\s*검색", txt(m))
+    for pick in (lambda m: search(m) and "sonnet" in txt(m),
+                 lambda m: search(m) and "claude" in txt(m),
+                 lambda m: "sonnet" in txt(m) and "preset" not in txt(m)):
+        for m in models:
+            if pick(m):
+                print(f"[주의] 모델 '{wanted}'이(가) 없어 대신 '{m.get('name')}' (ID: {m.get('id')})을(를) 씁니다. "
+                      f"깃허브 Variables의 OPENWEBUI_MODEL을 이 이름으로 바꿔 두면 이 안내가 사라집니다.")
+                return m["id"]
     names = ", ".join(f"{m.get('name')} [{m.get('id')}]" for m in models[:40])
     raise RuntimeError(f"모델 '{wanted}'을(를) 찾지 못했습니다. 사용할 수 있는 모델: {names}")
 
