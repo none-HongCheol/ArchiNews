@@ -136,7 +136,7 @@ def prev_context(day: dt.date, index: list) -> tuple[str, str]:
     """어제 실린 기사 제목 목록과 회사 최근 보도 목록을 돌려줍니다."""
     prev_titles: list[str] = []
     prev_aa: list = []
-    earlier = [e for e in index if isinstance(e, dict) and e.get("date", "") < day.isoformat()][:2]
+    earlier = [e for e in index if isinstance(e, dict) and e.get("date", "") < day.isoformat()][:5]
     for i, entry in enumerate(earlier):
         prev = load_json(DATA / f"{entry.get('date')}.json", {})
         prev_titles += [n.get("t", "") for n in prev.get("news", [])]
@@ -150,7 +150,7 @@ def prev_context(day: dt.date, index: list) -> tuple[str, str]:
 def build_prompt(day: dt.date, index: list) -> str:
     prev_titles: list[str] = []
     prev_aa: list = []
-    earlier = [e for e in index if isinstance(e, dict) and e.get("date", "") < day.isoformat()][:2]
+    earlier = [e for e in index if isinstance(e, dict) and e.get("date", "") < day.isoformat()][:5]
     for i, entry in enumerate(earlier):
         prev = load_json(DATA / f"{entry.get('date')}.json", {})
         prev_titles += [n.get("t", "") for n in prev.get("news", [])]
@@ -410,7 +410,7 @@ GROUPS = [
 GROUP_FORMAT = """출력은 JSON 하나만 (다른 글자 없이):
 {"news": [{"t": "제목(직접 새로 씀)", "p": "2~3문장 요약(직접 새로 씀)", "s": [["언론사", "MM.DD", "https://실제 기사 주소"]]}],
  "cal": [["날짜", "다가오는 총회·입찰마감·발표 일정"]]}
-기사는 2~4건. 찾지 못하면 {"news": [], "cal": []}"""
+기사는 3~6건, 중요한 것부터. 찾지 못하면 {"news": [], "cal": []}"""
 
 
 def gather_openwebui(day: dt.date, index: list) -> dict:
@@ -591,6 +591,68 @@ def parse_sources(n: dict) -> list:
     return out[:3]
 
 
+MAX_NEWS = 30          # 하루 최대 기사 수
+DEDUP_DAYS = 7         # 최근 며칠 동안 실린 기사와 겹치면 뺌
+
+
+def _words(t: str) -> set:
+    return {w for w in re.findall(r"[0-9A-Za-z가-힣]+", t or "") if len(w) >= 2}
+
+
+def _same_story(a: str, b: str) -> bool:
+    """제목이 같은 소식인지 대략 판단: 의미 있는 낱말이 3개 이상, 짧은 쪽의 60% 이상 겹치면 같은 소식."""
+    wa, wb = _words(a), _words(b)
+    if not wa or not wb:
+        return False
+    common = len(wa & wb)
+    return common >= 3 and common / min(len(wa), len(wb)) >= 0.6
+
+
+def recent_published(day: dt.date) -> tuple[set, list]:
+    """최근 DEDUP_DAYS일(오늘 제외) 동안 실린 기사의 원문 주소와 제목."""
+    urls, titles = set(), []
+    index = load_json(DATA / "index.json", [])
+    for e in index if isinstance(index, list) else []:
+        d = e.get("date", "") if isinstance(e, dict) else ""
+        try:
+            gap = (day - dt.date.fromisoformat(d)).days
+        except ValueError:
+            continue
+        if not 1 <= gap <= DEDUP_DAYS:
+            continue
+        for n in load_json(DATA / f"{d}.json", {}).get("news", []):
+            titles.append(n.get("t", ""))
+            urls.update(x[2] for x in n.get("s") or [] if len(x) > 2)
+    return urls, titles
+
+
+def pick_news(news: list, day: dt.date) -> list:
+    """지난 기사와 겹치는 것을 빼고, 분야를 고르게 돌아가며 MAX_NEWS건까지 고릅니다."""
+    urls, titles = recent_published(day)
+    fresh, removed = [], []
+    for n in news:
+        if any(x[2] in urls for x in n["s"]) or any(_same_story(n["t"], t) for t in titles):
+            removed.append(n["t"][:30])
+            continue
+        if any(_same_story(n["t"], m["t"]) for m in fresh):   # 오늘 안에서도 같은 소식은 한 번만
+            removed.append(n["t"][:30])
+            continue
+        fresh.append(n)
+    if removed:
+        print(f"지난 {DEDUP_DAYS}일 기사와 겹치거나 중복이라 뺀 기사 {len(removed)}건: " + " / ".join(removed[:8]))
+    order = [c for c, _ in GROUPS]
+    by = {c: [n for n in fresh if n["c"] == c] for c in order}
+    extra = [n for n in fresh if n["c"] not in by]
+    picked = []
+    while len(picked) < MAX_NEWS and any(by.values()):
+        for c in order:
+            if by[c] and len(picked) < MAX_NEWS:
+                picked.append(by[c].pop(0))
+    picked += extra[:max(0, MAX_NEWS - len(picked))]
+    rank = {c: i for i, c in enumerate(order)}
+    return sorted(picked, key=lambda n: rank.get(n["c"], 99))   # 화면에는 분야 순서대로
+
+
 def validate(raw: dict, day: dt.date) -> dict:
     """모델 응답을 사이트 형식에 맞게 정리하고, 쓸 수 없는 항목은 버립니다."""
     news, dropped = [], []
@@ -611,6 +673,7 @@ def validate(raw: dict, day: dt.date) -> dict:
         news.append({"c": norm_cat(n.get("c") or n.get("category")), "t": t, "p": p or t, "s": srcs})
     if dropped:
         print(f"걸러낸 기사 {len(dropped)}건: " + " / ".join(dropped[:10]))
+    news = pick_news(news, day)
     if not news:
         raise ValueError(f"쓸 수 있는 기사가 없습니다. (받은 기사 {len(items) if isinstance(items, list) else 0}건)")
 
@@ -643,7 +706,7 @@ def validate(raw: dict, day: dt.date) -> dict:
                    for x in (a.get("recent") or []) if isinstance(x, dict) and first_url(x) and s(x.get("t") or x.get("title"))][:4],
         "signal": s(a.get("signal"), 300),
     }
-    out["news"] = news[:12]
+    out["news"] = news
     out["cal"] = [[s(c[0], 20), s(c[1], 200)] for c in (raw.get("cal") or [])
                   if isinstance(c, (list, tuple)) and len(c) >= 2 and s(c[1])][:5]
     out["_head"] = s(raw.get("head"), 60) or key[0]["b"].rstrip(".")
