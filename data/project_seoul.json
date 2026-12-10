@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-10 07:14",
+ "updated": "2026-12-11 07:21",
  "notices": [
+  {
+   "d": "2026.12.10",
+   "c": "개포 구룡마을 주상복합(F2) 설계공모",
+   "t": "[공지] 설계공모지침서 내 모형 제작 기준 안내",
+   "u": "https://project.seoul.go.kr/view/viewDetailCptt.do?cpttMstSeq=734#notices"
+  },
   {
    "d": "2026.12.09",
    "c": "신영동 뉴:빌리지사업 기반시설 건립 설계공모(지명공모)",
@@ -114,12 +120,6 @@
    "c": "개포 구룡마을 주상복합(F2) 설계공모",
    "t": "[공지] 1차 작품접수 결과 및 1차 심사 안내",
    "u": "https://project.seoul.go.kr/view/viewDetailCptt.do?cpttMstSeq=734#notices"
-  },
-  {
-   "d": "2026.11.19",
-   "c": "개포 구룡마을 주상복합(F2) 설계공모",
-   "t": "[공지] 프로젝트 서울 시스템 제출서류 업로드 불가 시 접수 안내",
-   "u": "https://project.seoul.go.kr/view/viewDetailCptt.do?cpttMstSeq=734#notices"
   }
  ],
  "results": [
@@ -138,6 +138,14 @@
    "info": "",
    "u": "https://project.seoul.go.kr/view/viewDetailCptt.do?cpttMstSeq=738#submissions",
    "img": "https://project.seoul.go.kr/downloadFile.do?fileSeq=186643&cardSizeYn=Y"
+  },
+  {
+   "stage": "서울특별시",
+   "t": "용산국제업무지구 AI 스마트도시 아이디어 공모",
+   "meta": "당선 개인",
+   "info": "",
+   "u": "https://project.seoul.go.kr/view/viewDetailCptt.do?cpttMstSeq=737#submissions",
+   "img": "https://project.seoul.go.kr/downloadFile.do?fileSeq=186161&cardSizeYn=Y"
   },
   {
    "stage": "서울특별시",
@@ -178,14 +186,6 @@
    "info": "",
    "u": "https://project.seoul.go.kr/view/viewDetailCptt.do?cpttMstSeq=728#submissions",
    "img": "https://project.seoul.go.kr/downloadFile.do?fileSeq=177805&cardSizeYn=Y"
-  },
-  {
-   "stage": "서울특별시 · S-POOL",
-   "t": "서울창업허브 관악 설계공모",
-   "meta": "당선 건축사사무소품사",
-   "info": "",
-   "u": "https://project.seoul.go.kr/view/viewDetailCptt.do?cpttMstSeq=726#submissions",
-   "img": "https://project.seoul.go.kr/downloadFile.do?fileSeq=173375&cardSizeYn=Y"
   }
  ]
 }
