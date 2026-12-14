@@ -931,6 +931,12 @@ def main() -> None:
     if os.environ.get("BRIEFING_ONLY") == "project_seoul":
         update_project_seoul()
         return
+    # 예약 실행은 깃허브 사정으로 가끔 빠지거나 늦어서 하루에 세 번(06:10·06:50·07:20) 걸어 둡니다.
+    # 오늘 브리핑이 이미 있으면 뒤의 예약 실행은 아무것도 하지 않습니다. (수동 실행은 항상 새로 만듦)
+    if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and not os.environ.get("BRIEFING_DATE") \
+            and (DATA / f"{today_kst().isoformat()}.json").exists():
+        print(f"{today_kst().isoformat()} 브리핑이 이미 있어 이번 예약 실행은 건너뜁니다.")
+        return
     update_project_seoul()
     day = today_kst()
     index = load_json(DATA / "index.json", [])
