@@ -214,6 +214,7 @@ def resolve_model(base: str, key: str, wanted: str) -> str:
             if pick(m):
                 print(f"[주의] 모델 '{wanted}'이(가) 없어 대신 '{m.get('name')}' (ID: {m.get('id')})을(를) 씁니다. "
                       f"깃허브 Variables의 OPENWEBUI_MODEL을 이 이름으로 바꿔 두면 이 안내가 사라집니다.")
+                print("   지금 회사 웹UI 모델 목록: " + ", ".join(f"{x.get('name')} [{x.get('id')}]" for x in models[:40]))
                 return m["id"]
     names = ", ".join(f"{m.get('name')} [{m.get('id')}]" for m in models[:40])
     raise RuntimeError(f"모델 '{wanted}'을(를) 찾지 못했습니다. 사용할 수 있는 모델: {names}")
