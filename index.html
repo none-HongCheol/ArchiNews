@@ -26,6 +26,8 @@ body.reading{overflow:hidden}
 a{color:inherit}
 .mast{border-bottom:3px solid var(--rule);padding:22px 0 14px}
 .mrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+/* 글자를 드래그하면 회사 색(#b40a50)으로 선택 표시 */
+::selection{background:#b40a50;color:#fff}
 .brand{display:inline-flex;align-items:center;gap:14px}
 .lg{display:block;height:24px;width:auto}.lg-w{display:none}
 :root[data-theme=dark] .lg-b{display:none}:root[data-theme=dark] .lg-w{display:block}
