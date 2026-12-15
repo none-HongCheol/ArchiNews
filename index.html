@@ -269,10 +269,16 @@ h2{font:700 22px/1.3 "Noto Serif KR",serif;margin:0 0 12px}
 .reader .bar .ttl small{display:block;margin-top:2px;font-weight:400;color:var(--mute);font-size:13px}
 .reader .btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .reader .note{margin:0;padding:10px 28px;font-size:13px;color:var(--mute);background:var(--panel)}
-.reader iframe{flex:1;width:calc(100% - 56px);margin:18px 28px 28px;border:1px solid var(--hair);background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.reader .rwrap{flex:1;position:relative;margin:18px 28px 28px;min-height:0}
+.reader iframe{position:absolute;inset:0;width:100%;height:100%;border:1px solid var(--hair);background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+/* 기사를 불러오는 동안, 그리고 끝내 안 뜰 때 가운데에 '새 탭에서 열기' */
+.reader .rwait{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px;background:var(--bg);border:1px solid var(--hair);transition:opacity .25s}
+.reader .rwait p{margin:0;font-size:16px;font-weight:700}.reader .rwait .sub{font-size:13.5px;font-weight:400;color:var(--mute);max-width:30em}
+.reader .rwait .btn{margin-top:6px;min-height:48px;padding:0 26px;font-size:16px}
+.reader .rwait.gone{opacity:0;pointer-events:none}
 .foot{padding:18px 0 40px;font-size:13px;color:var(--mute)}
 @media(max-width:860px){.top,.grid{grid-template-columns:minmax(0,1fr)}.aa{grid-template-columns:minmax(0,1fr)}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.aav .list li{grid-template-columns:minmax(0,1fr);gap:2px}.arcg{grid-template-columns:minmax(0,1fr)}.nl a{grid-template-columns:minmax(0,1fr);gap:2px}}
-@media(max-width:600px){.filters{position:static}.cal td:first-child{width:5.5em}.day{grid-template-columns:minmax(0,1fr);gap:2px}.nav{margin-left:0}.reader .box{width:100vw}.reader .bar{padding:12px 14px}.reader .note{padding:8px 14px}.reader iframe{width:100%;margin:0;border:0;box-shadow:none}}
+@media(max-width:600px){.filters{position:static}.cal td:first-child{width:5.5em}.day{grid-template-columns:minmax(0,1fr);gap:2px}.nav{margin-left:0}.reader .box{width:100vw}.reader .bar{padding:12px 14px}.reader .note{padding:8px 14px}.reader .rwrap{margin:0}.reader iframe{border:0;box-shadow:none}}
 @media(prefers-reduced-motion:no-preference){.reader.open .box{animation:slide .2s ease-out}@keyframes slide{from{transform:translateX(40px);opacity:.6}to{transform:none;opacity:1}}}
 </style>
 </head>
@@ -308,7 +314,8 @@ h2{font:700 22px/1.3 "Noto Serif KR",serif;margin:0 0 12px}
 <button type="button" class="btn" data-close>닫기</button>
 </div>
 <p class="note">빈 화면이나 "연결을 거부했습니다"가 보이면, 그 언론사가 다른 사이트 안에서 기사를 열지 못하게 막아 둔 경우예요. "새 탭에서 열기"를 눌러 주세요.</p>
-<iframe id="rFrame" title="기사 원문" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms"></iframe>
+<div class="rwrap"><div class="rwait" id="rWait"><p>기사를 불러오는 중이에요.</p><p class="sub">계속 빈 화면이면 이 언론사가 다른 사이트 안에서 열리지 않게 막아 둔 경우예요.</p><a class="btn pri" id="rOpen2" target="_blank" rel="noopener">새 탭에서 열기 ↗</a></div>
+<iframe id="rFrame" title="기사 원문" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms"></iframe></div>
 </section>
 </div>
 
@@ -324,7 +331,8 @@ document.addEventListener("click",e=>{const m=e.target.closest("a.fmore2[data-ca
 /* 사이트 안에서 열리지 않게 막아 둔 언론사(매일 아침 확인) → 이 언론사 기사는 바로 새 탭으로 엽니다 */
 let BLOCKED=new Set();
 fetch("data/noframe.json",{cache:"no-store"}).then(r=>r.ok?r.json():{}).then(j=>{BLOCKED=new Set(j.blocked||[])}).catch(()=>{});
-const noFrame=u=>{try{const h=new URL(u).hostname;return BLOCKED.has(h)}catch(e){return false}};
+/* http:// 주소는 https 사이트 안에서 브라우저가 막으므로(빈 화면) 항상 새 탭 */
+const noFrame=u=>{try{const x=new URL(u);return x.protocol==="http:"||BLOCKED.has(x.hostname)}catch(e){return false}};
 try{const v=localStorage.getItem("brief-cat");if(v&&CATS.some(c=>c[0]===v))cur=v}catch(e){}
 const fmt=(d,w)=>{const [y,m,dd]=d.split("-");return `${y}년 ${+m}월 ${+dd}일${w?` (${w})`:""}`};
 const getDay=async d=>{if(cache[d])return cache[d];const r=await fetch(`data/${d}.json`,{cache:"no-store"});if(!r.ok)throw new Error(r.status);return cache[d]=await r.json()};
@@ -465,7 +473,10 @@ function openReader(u,src,ttl){
  lastFocus=document.activeElement;
  document.getElementById("rTitle").firstChild.nodeValue=ttl||"원문";
  document.getElementById("rSrc").textContent=src||"";
- rOpen.href=u;rFrame.src=u;
+ rOpen.href=u;document.getElementById("rOpen2").href=u;
+ const w=document.getElementById("rWait");w.classList.remove("gone");clearTimeout(window.__rw);
+ rFrame.onload=()=>{if(rFrame.src&&rFrame.src!=="about:blank"){clearTimeout(window.__rw);window.__rw=setTimeout(()=>w.classList.add("gone"),600)}};
+ rFrame.src=u;
  reader.classList.add("open");reader.setAttribute("aria-hidden","false");document.body.classList.add("reading");
  rOpen.focus();
 }
