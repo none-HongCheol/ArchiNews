@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-15 08:18",
+ "updated": "2026-12-16 00:22",
  "notices": [
+  {
+   "d": "2026.12.15",
+   "c": "용산전자상가지구 특별계획구역8 공공기여 공영주차장 건립 설계공모",
+   "t": "심사 생중계 안내",
+   "u": "https://project.seoul.go.kr/view/viewDetailCptt.do?cpttMstSeq=736#notices"
+  },
   {
    "d": "2026.12.10",
    "c": "개포 구룡마을 주상복합(F2) 설계공모",
@@ -114,15 +120,25 @@
    "c": "서울도서관 리모델링 설계공모",
    "t": "현장설명회 안내",
    "u": "https://project.seoul.go.kr/view/viewDetailCptt.do?cpttMstSeq=742#notices"
-  },
-  {
-   "d": "2026.11.20",
-   "c": "개포 구룡마을 주상복합(F2) 설계공모",
-   "t": "[공지] 1차 작품접수 결과 및 1차 심사 안내",
-   "u": "https://project.seoul.go.kr/view/viewDetailCptt.do?cpttMstSeq=734#notices"
   }
  ],
  "results": [
+  {
+   "stage": "자치구 · S-POOL",
+   "t": "수유재래시장 고객지원센터 건립 설계공모",
+   "meta": "당선 마매건축공방건축사사무소",
+   "info": "",
+   "u": "https://project.seoul.go.kr/view/viewDetailCptt.do?cpttMstSeq=735#submissions",
+   "img": "https://project.seoul.go.kr/downloadFile.do?fileSeq=194481&cardSizeYn=Y"
+  },
+  {
+   "stage": "서울특별시",
+   "t": "용산국제업무지구 AI 스마트도시 아이디어 공모",
+   "meta": "당선 개인",
+   "info": "",
+   "u": "https://project.seoul.go.kr/view/viewDetailCptt.do?cpttMstSeq=737#submissions",
+   "img": "https://project.seoul.go.kr/downloadFile.do?fileSeq=186161&cardSizeYn=Y"
+  },
   {
    "stage": "자치구 · S-POOL",
    "t": "회현동 공영주차장 및 주민공동이용시설 복합화사업 제안설계공모",
@@ -141,35 +157,11 @@
   },
   {
    "stage": "서울특별시",
-   "t": "용산국제업무지구 AI 스마트도시 아이디어 공모",
-   "meta": "당선 개인",
-   "info": "",
-   "u": "https://project.seoul.go.kr/view/viewDetailCptt.do?cpttMstSeq=737#submissions",
-   "img": "https://project.seoul.go.kr/downloadFile.do?fileSeq=186161&cardSizeYn=Y"
-  },
-  {
-   "stage": "자치구 · S-POOL",
-   "t": "수유재래시장 고객지원센터 건립 설계공모",
-   "meta": "당선 마매건축공방건축사사무소",
-   "info": "",
-   "u": "https://project.seoul.go.kr/view/viewDetailCptt.do?cpttMstSeq=735#submissions",
-   "img": "https://project.seoul.go.kr/downloadFile.do?fileSeq=194481&cardSizeYn=Y"
-  },
-  {
-   "stage": "서울특별시",
    "t": "대상지 공모형 민간투자사업(민관동행) 기획제안 공모 - 옛 성동구치소 특계4 부지",
    "meta": "당선 (주)위베스트자산운용 + (주)에이오디 + (주)원탑엔지니어링 + (주)아레나에이",
    "info": "",
    "u": "https://project.seoul.go.kr/view/viewDetailCptt.do?cpttMstSeq=732#submissions",
    "img": "https://project.seoul.go.kr/downloadFile.do?fileSeq=182431&cardSizeYn=Y"
-  },
-  {
-   "stage": "자치구 · S-POOL",
-   "t": "개봉3동 청사 건립 사업 설계공모",
-   "meta": "당선 건축사사무소 엔에이에이",
-   "info": "",
-   "u": "https://project.seoul.go.kr/view/viewDetailCptt.do?cpttMstSeq=731#submissions",
-   "img": "https://project.seoul.go.kr/downloadFile.do?fileSeq=181040&cardSizeYn=Y"
   },
   {
    "stage": "자치구",
@@ -180,12 +172,20 @@
    "img": "https://project.seoul.go.kr/downloadFile.do?fileSeq=184728&cardSizeYn=Y"
   },
   {
-   "stage": "서울특별시 · S-POOL",
-   "t": "한강경찰대 난지센터 이전·신축 설계공모",
-   "meta": "당선 수와선건축사사무소",
+   "stage": "자치구 · S-POOL",
+   "t": "개봉3동 청사 건립 사업 설계공모",
+   "meta": "당선 건축사사무소 엔에이에이",
    "info": "",
-   "u": "https://project.seoul.go.kr/view/viewDetailCptt.do?cpttMstSeq=729#submissions",
-   "img": "https://project.seoul.go.kr/downloadFile.do?fileSeq=176715&cardSizeYn=Y"
+   "u": "https://project.seoul.go.kr/view/viewDetailCptt.do?cpttMstSeq=731#submissions",
+   "img": "https://project.seoul.go.kr/downloadFile.do?fileSeq=181040&cardSizeYn=Y"
+  },
+  {
+   "stage": "자치구 · S-POOL",
+   "t": "대방초등학교 옆 학교복합시설 건립 국제설계공모",
+   "meta": "당선 (주)에스이오피건축사사무소 + (주)행림종합건축사사무소",
+   "info": "",
+   "u": "https://project.seoul.go.kr/view/viewDetailCptt.do?cpttMstSeq=728#submissions",
+   "img": "https://project.seoul.go.kr/downloadFile.do?fileSeq=177805&cardSizeYn=Y"
   }
  ]
 }
