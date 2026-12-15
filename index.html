@@ -475,7 +475,8 @@ function openReader(u,src,ttl){
  document.getElementById("rSrc").textContent=src||"";
  rOpen.href=u;document.getElementById("rOpen2").href=u;
  const w=document.getElementById("rWait");w.classList.remove("gone");clearTimeout(window.__rw);
- rFrame.onload=()=>{if(rFrame.src&&rFrame.src!=="about:blank"){clearTimeout(window.__rw);window.__rw=setTimeout(()=>w.classList.add("gone"),600)}};
+ window.__rw=setTimeout(()=>w.classList.add("gone"),2500);   /* 늦어도 2.5초 뒤엔 기사 화면을 보여 줌 */
+ rFrame.onload=()=>{if(rFrame.src&&rFrame.src!=="about:blank"){clearTimeout(window.__rw);window.__rw=setTimeout(()=>w.classList.add("gone"),400)}};
  rFrame.src=u;
  reader.classList.add("open");reader.setAttribute("aria-hidden","false");document.body.classList.add("reading");
  rOpen.focus();
