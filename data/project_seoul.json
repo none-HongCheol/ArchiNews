@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21 09:22",
+ "updated": "2026-12-22 11:39",
  "notices": [
   {
    "d": "2026.12.18",
@@ -124,6 +124,22 @@
  ],
  "results": [
   {
+   "stage": "서울특별시",
+   "t": "용산전자상가지구 특별계획구역8 공공기여 공영주차장 건립 설계공모",
+   "meta": "당선 (주)탈건축사사무소",
+   "info": "",
+   "u": "https://project.seoul.go.kr/view/viewDetailCptt.do?cpttMstSeq=736#submissions",
+   "img": "https://project.seoul.go.kr/downloadFile.do?fileSeq=192080&cardSizeYn=Y"
+  },
+  {
+   "stage": "기타",
+   "t": "개포 구룡마을 주상복합(F2) 설계공모",
+   "meta": "당선 에이앤유디자인그룹건축사사무소(주) + (주)종합건축사사무소근정",
+   "info": "",
+   "u": "https://project.seoul.go.kr/view/viewDetailCptt.do?cpttMstSeq=734#submissions",
+   "img": "https://project.seoul.go.kr/downloadFile.do?fileSeq=189308&cardSizeYn=Y"
+  },
+  {
    "stage": "자치구 · S-POOL",
    "t": "수유재래시장 고객지원센터 건립 설계공모",
    "meta": "당선 마매건축공방건축사사무소",
@@ -170,22 +186,6 @@
    "info": "",
    "u": "https://project.seoul.go.kr/view/viewDetailCptt.do?cpttMstSeq=730#submissions",
    "img": "https://project.seoul.go.kr/downloadFile.do?fileSeq=184728&cardSizeYn=Y"
-  },
-  {
-   "stage": "자치구 · S-POOL",
-   "t": "개봉3동 청사 건립 사업 설계공모",
-   "meta": "당선 건축사사무소 엔에이에이",
-   "info": "",
-   "u": "https://project.seoul.go.kr/view/viewDetailCptt.do?cpttMstSeq=731#submissions",
-   "img": "https://project.seoul.go.kr/downloadFile.do?fileSeq=181040&cardSizeYn=Y"
-  },
-  {
-   "stage": "자치구 · S-POOL",
-   "t": "대방초등학교 옆 학교복합시설 건립 국제설계공모",
-   "meta": "당선 (주)에스이오피건축사사무소 + (주)행림종합건축사사무소",
-   "info": "",
-   "u": "https://project.seoul.go.kr/view/viewDetailCptt.do?cpttMstSeq=728#submissions",
-   "img": "https://project.seoul.go.kr/downloadFile.do?fileSeq=177805&cardSizeYn=Y"
   }
  ]
 }
